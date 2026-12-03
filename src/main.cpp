@@ -101,4 +101,3 @@ void loop() {
     enviarParaBanco(payload);
   }
 }
-

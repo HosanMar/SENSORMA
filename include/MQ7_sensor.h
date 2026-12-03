@@ -5,7 +5,8 @@
 #include "config.h"
 #define MQ7_PIN 35
 #define RL_MQ7 10000.0        // Resistência de carga (ohms) na placa do sensor
-#define R0_MQ7 (29000 / 27.0)       // R0 calibrado em ar limpo (ohms)
+#define R0_MQ7 (50430 / 27.0)       // R0 calibrado em ar limpo (ohms)
+//#define R0_MQ7 (190000.0 / 27.0) 
 void initMQ7() {
   pinMode(MQ7_PIN, INPUT);
 }

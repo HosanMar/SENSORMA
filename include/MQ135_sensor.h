@@ -6,7 +6,7 @@
 
 #define MQ135_PIN 34     // Utiliza GPIO34 para não conflitar com o MQ-7
 #define RL_MQ135 10000.0 // Resistência de carga RL (ohms) na placa do sensor
-#define R0_MQ135 37500 // R0 calibrado em ar limpo (ohms)
+#define R0_MQ135 248200 // R0 calibrado em ar limpo (ohms)
 
 void initMQ135() {
   pinMode(MQ135_PIN, INPUT);
@@ -24,7 +24,7 @@ float readMQ135() {
   // 2. Tensão lida pelo ESP32
   float Vout_ESP = avgAnalogValue * (V_ADC / 4095.0);
 
-  if (Vout_ESP <= 0.0) return 0.0; // Evita divisão por zero
+  if (Vout_ESP <= 0.0) return 0.0;
 
   // 3. Reversão matemática do Divisor de Tensão (R1=10k, R2=15k)
   // V_ESP = V_Sensor * (15 / (10 + 15)) -> V_ESP = V_Sensor * 0.6

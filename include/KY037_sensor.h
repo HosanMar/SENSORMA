@@ -4,12 +4,12 @@
 #include <Arduino.h>
 
 #define KY037_PIN 39 // Pino ADC (VN - Input Only) conectado ao A0 do sensor
-const int sampleWindow = 50; // Largura da janela de amostragem (50 ms)
+const int sampleWindow = 500; // Largura da janela de amostragem (500 ms)
 
 
 void initKY037() {
   pinMode(KY037_PIN, INPUT);
-  analogSetAttenuation(ADC_11db); // Ajusta ADC para ~3.3V
+  analogSetAttenuation(ADC_11db);
 }
 
 float readKY037() {
@@ -21,14 +21,9 @@ float readKY037() {
   // Realiza leituras contínuas durante a janela de 50 milissegundos
   while (millis() - startMillis < sampleWindow) {
     int sample = analogRead(KY037_PIN);
-
-    // Filtra eventuais ruídos fora da escala do ADC (12 bits)
     if (sample < 4095) {
-      if (sample > signalMax) {
-        signalMax = sample;  // Salva o pico máximo da onda sonora
-      } else if (sample < signalMin) {
-        signalMin = sample;  // Salva o vale mínimo da onda sonora
-      }
+      if (sample > signalMax) signalMax = sample;
+      if (sample < signalMin) signalMin = sample;
     }
   }
 
@@ -36,13 +31,13 @@ float readKY037() {
   peakToPeak = signalMax - signalMin;
 
   // Converte a amplitude da resolução do ADC para porcentagem (0% a 100%)
-  float noisePercentage = (peakToPeak / 4095.0) * 100.0;
+  float noisePercentage = (peakToPeak / 600.0) * 100.0;
 
   // Trava de segurança para limites
   if (noisePercentage > 100.0) noisePercentage = 100.0;
   if (noisePercentage < 0.0) noisePercentage = 0.0;
 
-  return noisePercentage;
+  return (int)round(noisePercentage);
 }
 
 #endif
