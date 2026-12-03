@@ -6,7 +6,7 @@
 
 #define MQ135_PIN 34     // Utiliza GPIO34 para não conflitar com o MQ-7
 #define RL_MQ135 10000.0 // Resistência de carga RL (ohms) na placa do sensor
-#define R0_MQ135 248200 // R0 calibrado em ar limpo (ohms)
+#define R0_MQ135 184420 // R0 calibrado em ar limpo (ohms)
 
 void initMQ135() {
   pinMode(MQ135_PIN, INPUT);
